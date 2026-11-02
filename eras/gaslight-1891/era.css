@@ -1130,3 +1130,115 @@ body[data-state="board"] .paper__kicker {
   --nx: 0%; --ny: 0%; --nw: 20%; --nh: 30%; --nr: 0deg;
   --dx: 0%; --dy: 0%; --dw: 20%; --dh: 20%; --dr: 0deg;
 }
+
+/* ============================================================
+   第十一轮：四份关键报纸的差异化（报头/层级/撕口/批注都不同）
+   ============================================================ */
+
+:root {
+  --g-torn-1: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><defs><filter id='t' x='-10%25' y='-10%25' width='120%25' height='120%25'><feTurbulence type='fractalNoise' baseFrequency='.06' numOctaves='4' seed='3'/><feDisplacementMap in='SourceGraphic' scale='12' xChannelSelector='R' yChannelSelector='G'/></filter></defs><rect width='240' height='160' fill='black'/><rect x='5' y='5' width='230' height='150' fill='white' filter='url(%23t)'/></svg>");
+  --g-torn-2: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><defs><filter id='t' x='-10%25' y='-10%25' width='120%25' height='120%25'><feTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='5' seed='21'/><feDisplacementMap in='SourceGraphic' scale='17' xChannelSelector='R' yChannelSelector='G'/></filter></defs><rect width='240' height='160' fill='black'/><rect x='5' y='5' width='230' height='150' fill='white' filter='url(%23t)'/></svg>");
+  --g-torn-3: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><defs><filter id='t' x='-10%25' y='-10%25' width='120%25' height='120%25'><feTurbulence type='fractalNoise' baseFrequency='.07' numOctaves='3' seed='8'/><feDisplacementMap in='SourceGraphic' scale='9' xChannelSelector='R' yChannelSelector='G'/></filter></defs><rect width='240' height='160' fill='black'/><rect x='5' y='5' width='230' height='150' fill='white' filter='url(%23t)'/></svg>");
+  --g-torn-4: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><defs><filter id='t' x='-10%25' y='-10%25' width='120%25' height='120%25'><feTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='5' seed='31'/><feDisplacementMap in='SourceGraphic' scale='15' xChannelSelector='R' yChannelSelector='G'/></filter></defs><rect width='240' height='160' fill='black'/><rect x='5' y='5' width='230' height='150' fill='white' filter='url(%23t)'/></svg>");
+}
+
+/* —— 报头：四种不同的字体与排法 —— */
+.paper--lantern .paper__name { font-family: var(--g-serif-en); }
+.paper--constable .paper__name {
+  font-family: "UnifrakturMaguntia", var(--g-serif-en);
+  font-size: clamp(1.4rem, 2.5vw, 2.05rem);
+  letter-spacing: .01em; line-height: .86;
+}
+.paper--ledger .paper__name {
+  font-family: "Playfair Display", var(--g-serif-en);
+  font-weight: 900; letter-spacing: .015em;
+}
+.paper--strand .paper__name {
+  font-family: var(--g-serif-en); font-style: italic;
+  letter-spacing: .03em; font-weight: 700;
+}
+
+/* —— 标题：左/左重/带线/居中 —— */
+.paper--constable .paper__headline { font-size: clamp(1.6rem, 2.7vw, 2.25rem); letter-spacing: -.035em; }
+.paper--ledger .paper__headline {
+  border-top: 1px solid var(--g-ink); border-bottom: 1px solid var(--g-ink);
+  padding: .14rem 0 .18rem;
+}
+.paper--strand .paper__headline { text-align: center; }
+
+/* —— 导语：密/斜体/正常 —— */
+.paper--constable .paper__deck { font-size: .74rem; line-height: 1.36; }
+.paper--strand .paper__deck { font-family: var(--g-fell); font-style: italic; font-size: .8rem; }
+
+/* —— 摘要区：三栏 / 单栏 / 引文 —— */
+.paper--ledger .paper__teaser--3col {
+  column-count: 3; column-gap: .55rem; column-rule: 1px solid rgba(58,47,38,.35);
+  font-size: .58rem; line-height: 1.32;
+}
+.paper--constable .paper__teaser { column-count: 1; border-top-style: dashed; }
+.paper--strand .paper__teaser { display: none; }
+.paper__pull {
+  margin: .3rem 0 .5rem; padding-left: .55rem;
+  border-left: 3px solid var(--g-red);
+  font-family: var(--g-fell); font-style: italic;
+  font-size: .78rem; line-height: 1.35; color: var(--g-ink-soft);
+}
+
+/* —— 小照片（只有警察报有） —— */
+.paper__thumb {
+  float: right; width: 34%; margin: .1rem 0 .5rem .6rem;
+  padding: .2rem .2rem .75rem;
+  background: #E9E4D6;
+  border: 1px solid rgba(58,47,38,.4);
+  box-shadow: 0 4px 10px rgba(0,0,0,.35);
+  transform: rotate(2.2deg);
+}
+.paper__thumb img {
+  display: block; width: 100%; height: auto;
+  filter: grayscale(1) contrast(1.3) brightness(.94);
+  mix-blend-mode: multiply;
+}
+.paper__thumb figcaption {
+  margin-top: .12rem; text-align: center;
+  font-family: var(--g-sans-cond); font-size: .42rem; letter-spacing: .14em;
+  color: var(--g-ink-soft);
+}
+
+/* —— 批注：红叉 / 套准 / 铅笔箭头 —— */
+.ann { position: absolute; pointer-events: none; z-index: 4; }
+.ann--x {
+  right: 16%; top: 40%;
+  font-family: var(--g-serif-en); font-size: 2.4rem; line-height: 1;
+  color: rgba(142,29,29,.72); transform: rotate(-9deg);
+}
+.ann--reg {
+  left: 50%; top: 46%; transform: translateX(-50%);
+  font-size: 1.1rem; color: rgba(30,60,90,.5);
+}
+.ann--pencil {
+  right: 11%; bottom: 12%;
+  font-family: var(--g-fell); font-style: italic; font-size: .66rem;
+  color: rgba(40,50,70,.7); transform: rotate(-3deg);
+}
+
+/* —— 四张纸的撕口形状与纸色都不同 —— */
+.paper--lantern .paper__hit {
+  background-color: #E7DCC3;
+  mask-image: var(--g-torn-1); -webkit-mask-image: var(--g-torn-1);
+  clip-path: polygon(0 1.2%, 100% 0, 99.4% 38%, 100% 74%, 98.8% 100%, 62% 99%, 18% 99.6%, 0 98%);
+}
+.paper--constable .paper__hit {
+  background-color: #E9E6DC;
+  mask-image: var(--g-torn-2); -webkit-mask-image: var(--g-torn-2);
+  clip-path: polygon(0 0.8%, 99% 0, 100% 18%, 96.5% 33%, 100% 52%, 99% 100%, 0 99.2%);
+}
+.paper--ledger .paper__hit {
+  background-color: #EFE4C9;
+  mask-image: var(--g-torn-3); -webkit-mask-image: var(--g-torn-3);
+  clip-path: polygon(0 2%, 100% 0.6%, 99% 30%, 100% 66%, 96% 100%, 40% 98.8%, 0 99.6%);
+}
+.paper--strand .paper__hit {
+  background-color: #E4E2D6;
+  mask-image: var(--g-torn-4); -webkit-mask-image: var(--g-torn-4);
+  clip-path: polygon(0 4%, 98% 0, 100% 26%, 97% 48%, 100% 78%, 99% 100%, 0 97%);
+}
