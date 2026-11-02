@@ -117,6 +117,9 @@ def check_isolation(root, eras):
                 resolved = os.path.abspath(
                     os.path.normpath(os.path.join(os.path.dirname(path), clean))
                 )
+                # 允许指回时间门（仓库根及其 index.html）；其余逃出时代目录的引用一律失败
+                if resolved in (os.path.abspath(root), os.path.join(os.path.abspath(root), "index.html")):
+                    continue
                 if resolved != era_dir and not resolved.startswith(era_dir + os.sep):
                     failures.append("%s: 引用跑出时代目录 -> %s" % (rel, ref))
     return failures

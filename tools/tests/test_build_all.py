@@ -101,6 +101,14 @@ class BuildAllTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertIn("构建失败", proc.stderr)
 
+    def test_gate_backlink_allowed(self):
+        d = self.make_era("a-1", 10)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write('<!DOCTYPE html><html><body><a href="notes/">笔记</a>'
+                     '<a href="../../">← 回时间门</a></body></html>')
+        proc = self.run_build()
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
     def test_isolation_fails_on_absolute_link(self):
         d = self.make_era("a-1", 10)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:

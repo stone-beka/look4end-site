@@ -13,8 +13,8 @@
 param(
   [Parameter(Mandatory = $true)][string]$Dir,
   [string]$Html = 'index.html',
-  [string]$Css  = 'era.css',
-  [string]$Js   = 'era.js'
+  [string]$Css  = '',
+  [string]$Js   = ''
 )
 
 $ErrorActionPreference = 'Continue'
@@ -63,7 +63,7 @@ if (Test-Path -LiteralPath $htmlPath) {
 
 # ---------- 2) CSS ----------
 $cssPath = Join-Path $Dir $Css
-if (Test-Path -LiteralPath $cssPath) {
+if ($Css -and (Test-Path -LiteralPath $cssPath -PathType Leaf)) {
   Write-Host "`n2) CSS"
   $c = [IO.File]::ReadAllText($cssPath, [Text.Encoding]::UTF8)
   $o = ([regex]::Matches($c, '\{')).Count
@@ -101,7 +101,7 @@ if (Test-Path -LiteralPath $cssPath) {
 
 # ---------- 3) JS 语法 ----------
 $jsPath = Join-Path $Dir $Js
-if (Test-Path -LiteralPath $jsPath) {
+if ($Js -and (Test-Path -LiteralPath $jsPath -PathType Leaf)) {
   Write-Host "`n3) JS"
   $node = Get-Command node -ErrorAction SilentlyContinue
   if ($node) {
