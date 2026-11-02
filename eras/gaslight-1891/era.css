@@ -1070,3 +1070,63 @@ body[data-state="board"] .paper__kicker {
 .scrap--figure { margin-top: -.4rem; }
 .scrap--quote { margin-top: -.8rem; }
 .scrap--tail { margin-top: -.8rem; }
+
+/* ============================================================
+   第十轮：把板面铺满真实报纸页（压暗当底，不抢关键报纸）
+   ============================================================ */
+
+.newspapers {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+}
+.newspaper {
+  position: absolute;
+  left: var(--nx); top: var(--ny);
+  width: var(--nw); height: var(--nh);
+  object-fit: cover; object-position: top center;
+  transform: rotate(var(--nr));
+  filter: grayscale(1) brightness(.68) contrast(1.1) sepia(.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.55);
+  border: 1px solid rgba(0,0,0,.35);
+  opacity: .94;
+}
+.newspaper--flip { transform: rotate(var(--nr)) scaleX(-1); }
+.newspapers::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(120% 100% at 50% 45%, transparent 38%, rgba(8,6,4,.6) 100%);
+}
+.newspaper--desk { z-index: 55; filter: grayscale(1) brightness(.6) contrast(1.12); }
+
+@media (max-width: 900px) {
+  .newspapers { display: none; }
+}
+
+/* 报纸底铺：只铺软木板内部，压得更暗并轻微失焦，突出关键报纸 */
+.newspapers { inset: 6.5% 3.2% 8.5% 3.2%; }
+.newspaper {
+  filter: grayscale(1) brightness(.52) contrast(1.02) sepia(.14) blur(.45px);
+  opacity: .88;
+}
+.newspapers::after {
+  background: radial-gradient(110% 95% at 50% 42%, rgba(8,6,4,.18) 30%, rgba(8,6,4,.72) 100%);
+}
+.desk-sheets { position: absolute; inset: 0; z-index: 55; pointer-events: none; }
+.desk-sheets img {
+  position: absolute; left: var(--dx); top: var(--dy);
+  width: var(--dw); height: var(--dh);
+  object-fit: cover; object-position: top center;
+  transform: rotate(var(--dr));
+  filter: grayscale(1) brightness(.5) contrast(1.05) blur(.4px);
+  box-shadow: 0 -6px 18px rgba(0,0,0,.55);
+  opacity: .9;
+}
+@media (max-width: 900px) { .desk-sheets { display: none; } }
+
+/* 桌面散页：压在案卷标签下面，别挡住它 */
+.desk-sheets { z-index: 25; }
+.desk-sheets img { filter: grayscale(1) brightness(.55) contrast(1.05) blur(.35px); }
+
+/* 报纸底铺/桌面散页的定位默认值（实际由内联 style 覆盖） */
+:root {
+  --nx: 0%; --ny: 0%; --nw: 20%; --nh: 30%; --nr: 0deg;
+  --dx: 0%; --dy: 0%; --dw: 20%; --dh: 20%; --dr: 0deg;
+}
