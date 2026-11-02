@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计系统：煤气灯下的侦探（gaslight-1891） · （改我：时代名）</title>
+<link rel="stylesheet" href="../era.css">
+<link rel="stylesheet" href="doc.css">
+</head>
+<body class="doc">
+<header class="doc__bar"><a href="../">← 本时代</a><a href="index.html">目录</a></header>
+<article class="doc__body">
+<h1 id="gaslight-1891">设计系统：煤气灯下的侦探（gaslight-1891）</h1>
+<blockquote>
+<p>S2 产物。所有色值都做了 WCAG 对比度实测（脚本本地计算，非估算）；
+字体只选 OFL 授权、可被 Google Fonts 提供的；动效参数有区间与降级。</p>
+</blockquote>
+<h2 id="1">1. 色板（对比度实测）</h2>
+<table>
+<thead>
+<tr>
+<th>令牌</th>
+<th>色值</th>
+<th>用途</th>
+<th>实测对比度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--g-wall</code></td>
+<td><code>#0F0D0B</code></td>
+<td>证据板墙面（近黑棕）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>--g-paper</code></td>
+<td><code>#E7DCC3</code></td>
+<td>报纸纸面（暖灰米黄）</td>
+<td>与 <code>--g-ink</code> <strong>13.42:1</strong></td>
+</tr>
+<tr>
+<td><code>--g-paper-aged</code></td>
+<td><code>#D9CBAE</code></td>
+<td>旧剪报 / 次级纸面</td>
+<td>与 <code>--g-ink</code> <strong>12.10:1</strong></td>
+</tr>
+<tr>
+<td><code>--g-ink</code></td>
+<td><code>#191410</code></td>
+<td>正文墨色</td>
+<td>13.42:1（对纸面）</td>
+</tr>
+<tr>
+<td><code>--g-ink-soft</code></td>
+<td><code>#3A2F26</code></td>
+<td>副文 / 图注</td>
+<td><strong>9.55:1</strong>（对纸面）</td>
+</tr>
+<tr>
+<td><code>--g-red</code></td>
+<td><code>#8E1D1D</code></td>
+<td>批注 / 红圈 / 丝线</td>
+<td><strong>6.58:1</strong>（对纸面）、5.59:1（对旧纸）</td>
+</tr>
+<tr>
+<td><code>--g-red-hot</code></td>
+<td><code>#B3261E</code></td>
+<td>丝线高亮（hover/focus）</td>
+<td>仅作非文本装饰</td>
+</tr>
+<tr>
+<td><code>--g-brass</code></td>
+<td><code>#C79A4B</code></td>
+<td>铜牌 / 案卷标签</td>
+<td><strong>7.53:1</strong>（对墙面）</td>
+</tr>
+<tr>
+<td><code>--g-glow</code></td>
+<td><code>#E3B65A</code></td>
+<td>煤气灯光斑</td>
+<td>10.26:1（对墙面）</td>
+</tr>
+<tr>
+<td><code>--g-wall-text</code></td>
+<td><code>#D9CBAE</code></td>
+<td>墙面上的说明文字</td>
+<td><strong>12.10:1</strong></td>
+</tr>
+<tr>
+<td><code>--g-muted</code></td>
+<td><code>#8A7A63</code></td>
+<td>墙面次级文字</td>
+<td><strong>4.66:1</strong>（刚好 ≥4.5）</td>
+</tr>
+</tbody>
+</table>
+<p>规则：</p>
+<ul>
+<li>正文只用 <code>--g-ink</code> / <code>--g-ink-soft</code> 落在纸面上；墙面文字用 <code>--g-wall-text</code> / <code>--g-brass</code>。</li>
+<li>红色<strong>不承载唯一信息</strong>：红圈旁必须有文字说明（如 "KEY" 或编号）。</li>
+<li>不用纯白 <code>#fff</code>、不用纯黑 <code>#000</code>；高光靠 <code>--g-glow</code> 的透明度叠层。</li>
+</ul>
+<h2 id="2-ofl">2. 字体（OFL 授权）</h2>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>字体</th>
+<th>字重</th>
+<th>用途</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报头（masthead）</td>
+<td><strong>Bodoni Moda</strong></td>
+<td>900</td>
+<td>英文报头 / 大标题英文</td>
+<td>OFL；高对比 Didone，接近 1890s 报纸气质</td>
+</tr>
+<tr>
+<td>标题（中文）</td>
+<td><strong>Noto Serif SC</strong></td>
+<td>700 / 900</td>
+<td>中文大标题</td>
+<td>OFL；中文覆盖完整</td>
+</tr>
+<tr>
+<td>正文（中文）</td>
+<td><strong>Noto Serif SC</strong></td>
+<td>400</td>
+<td>文章正文</td>
+<td>行高 1.75，字号 1rem 起</td>
+</tr>
+<tr>
+<td>日期 / 期号</td>
+<td><strong>IM Fell English SC</strong></td>
+<td>400</td>
+<td>英文日期、期号（小型大写）</td>
+<td>OFL；古体衬线，做"旧铅字"气质</td>
+</tr>
+<tr>
+<td>引文 / 正文英文</td>
+<td><strong>IM Fell English</strong></td>
+<td>400 / italic</td>
+<td>英文引文、题记</td>
+<td>OFL</td>
+</tr>
+<tr>
+<td>标签 / 编号</td>
+<td><strong>Oswald</strong></td>
+<td>500 / 700</td>
+<td>CASE №、栏题、小标签</td>
+<td>OFL；窄体，接近当时的窄体广告字</td>
+</tr>
+</tbody>
+</table>
+<p>规则：</p>
+<ul>
+<li>英文报头用 Playfair Display 900 + <code>letter-spacing: -0.01em</code>；中文标题用 Noto Serif SC 900。</li>
+<li>正文与标题的中西文混排：英文单词用 Playfair/IM Fell，中文回退 Noto Serif SC。</li>
+<li>字体只在本时代页面加载；门不加载。</li>
+<li>断网降级：<code>Georgia, "Songti SC", "SimSun", serif</code>——版面不塌，气质变弱（已知、接受）。</li>
+</ul>
+<h2 id="3">3. 网格与尺寸</h2>
+<ul>
+<li>基准单位 <strong>8px</strong>；间距阶梯 8 / 16 / 24 / 40 / 64。</li>
+<li>证据板：桌面用<strong>百分比绝对定位</strong>（<code>--x/--y</code> 自定义属性），不做统一网格；移动端改为纵向流。</li>
+<li>关键报纸（board 态）：宽 <code>clamp(260px, 26vw, 420px)</code>；阅读态：<code>min(92vw, 1100px)</code> × <code>88vh</code>。</li>
+<li>文章阅读态正文：桌面 2 栏（<code>column-count: 2</code>，栏间距 2.5rem，1px 栏线），&lt;760px 变 1 栏；行宽约 32–38 汉字。</li>
+<li>栏线：1px <code>--g-ink-soft</code>；标题下双线（3px + 1px，间隔 4px）。</li>
+</ul>
+<h2 id="4">4. 动效令牌</h2>
+<table>
+<thead>
+<tr>
+<th>令牌</th>
+<th>值</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--g-dur-fast</code></td>
+<td>180ms</td>
+<td>hover 抬纸、按钮反馈</td>
+</tr>
+<tr>
+<td><code>--g-dur-base</code></td>
+<td>420ms</td>
+<td>元素淡入淡出</td>
+</tr>
+<tr>
+<td><code>--g-dur-zoom</code></td>
+<td>650ms</td>
+<td>聚焦推近 / 退回</td>
+</tr>
+<tr>
+<td><code>--g-ease</code></td>
+<td><code>cubic-bezier(.2,.7,.2,1)</code></td>
+<td>统一缓动（连续、机械感）</td>
+</tr>
+<tr>
+<td><code>--g-dur-thread</code></td>
+<td>900ms</td>
+<td>丝线绷紧（逐条 80ms 延迟）</td>
+</tr>
+</tbody>
+</table>
+<p>规则：</p>
+<ul>
+<li>只允许三种动效：<strong>推近/退回、丝线绷紧、抬纸</strong>。禁止弹跳、粒子、霓虹、模糊光晕动画。</li>
+<li>所有动画包在 <code>@media (prefers-reduced-motion: no-preference)</code>；降级为硬切，状态仍正确。</li>
+<li>丝线绘制用 <code>stroke-dasharray/offset</code>；不做逐帧 JS 动画。</li>
+</ul>
+<h2 id="5">5. 纹理（不做外部图片）</h2>
+<ul>
+<li>纸纹：内联 SVG <code>feTurbulence</code>（<code>baseFrequency .8</code>，<code>numOctaves 3</code>）做 data-URI，叠 <code>mix-blend-mode: multiply</code>，不透明度 0.05–0.09。</li>
+<li>墙面：<code>radial-gradient</code> 光斑 + 同样的噪点叠层 + <code>vignette</code>。</li>
+<li>木刻图版：用内联 SVG 的粗线/交叉排线自绘，不用扫描件（S3 记录"0 张第三方图片"）。</li>
+</ul>
+<h2 id="6-s4s5">6. 给 S4/S5 的接口</h2>
+<ul>
+<li><code>era.css</code> 的 <code>:root</code> 必须逐项落地本表令牌；</li>
+<li>组件只用这些令牌，不新增颜色；</li>
+<li>阅读态与 board 态的尺寸/字号差异用令牌表达，不写魔法数。</li>
+</ul>
+</article>
+</body>
+</html>

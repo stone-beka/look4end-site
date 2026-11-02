@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>素材与授权：gaslight-1891 · （改我：时代名）</title>
+<link rel="stylesheet" href="../era.css">
+<link rel="stylesheet" href="doc.css">
+</head>
+<body class="doc">
+<header class="doc__bar"><a href="../">← 本时代</a><a href="index.html">目录</a></header>
+<article class="doc__body">
+<h1 id="gaslight-1891">素材与授权：gaslight-1891</h1>
+<blockquote>
+<p>S3 产物。原则：<strong>能用公有领域一手照片就用，用不了就自绘</strong>；每一样都要有许可证结论与验证方式。</p>
+</blockquote>
+<h2 id="1-5">1. 当前素材清单（5 张，全部公有领域）</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>来源</th>
+<th>许可证</th>
+<th>验证</th>
+<th>用在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assets/pranzini-1887.jpg</code></td>
+<td>1887 年巴黎警方对 Henri Pranzini 的档案照（正面/侧面）</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:1887_Henri_Pranzini_mug_shot.jpg">Wikimedia Commons · File:1887 Henri Pranzini mug shot.jpg</a></td>
+<td><strong>Public domain</strong>（PD-old）</td>
+<td>2026-11-02 经 Commons API 取 <code>LicenseShortName=Public domain</code></td>
+<td>文章 2 图版 + 板上照片剪报</td>
+</tr>
+<tr>
+<td><code>assets/hanbury-street-1888.jpg</code></td>
+<td>1888 年伦敦 Hanbury Street 街景</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:29_Hanbury_Street,_1888.jpg">Wikimedia Commons · File:29 Hanbury Street, 1888.jpg</a></td>
+<td><strong>Public domain</strong></td>
+<td>同上</td>
+<td>板上照片剪报（氛围）</td>
+</tr>
+<tr>
+<td><code>assets/gas-lamp-design.jpg</code></td>
+<td>19 世纪煤气灯灯头/灯柱设计图</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:Design_for_a_Gas_Lamp_and_Candelabrum_-_Google_Art_Project.jpg">Wikimedia Commons · File:Design for a Gas Lamp and Candelabrum - Google Art Project.jpg</a></td>
+<td><strong>Public domain</strong></td>
+<td>同上</td>
+<td>文章 1 图版</td>
+</tr>
+<tr>
+<td><code>assets/paget-holmes.jpg</code></td>
+<td>Sidney Paget 绘福尔摩斯像（墨线+淡墨）</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Sherlock_Holmes_by_Sidney_Paget.jpg">Commons · Portrait of Sherlock Holmes by Sidney Paget</a></td>
+<td><strong>Public domain</strong></td>
+<td>同上</td>
+<td>板上版画剪报</td>
+</tr>
+<tr>
+<td><code>assets/paget-empty-house.jpg</code></td>
+<td>Paget 绘《空屋》插图（福尔摩斯与华生）</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_%26_Watson_-_The_Adventure_of_the_Empty_House_-_Sidney_Paget.jpg">Commons · The Adventure of the Empty House</a></td>
+<td><strong>Public domain</strong></td>
+<td>同上</td>
+<td>文章 4 插图</td>
+</tr>
+<tr>
+<td><code>assets/strand-1891-cover.jpg</code></td>
+<td>《The Strand Magazine》1891 年 7 月号封面</td>
+<td><a href="https://commons.wikimedia.org/wiki/File:The_Strand_Magazine_(cover),_Vol._2,_No._7,_July_1891.jpg">Commons · The Strand Magazine cover, Vol. 2, No. 7</a></td>
+<td><strong>Public domain</strong></td>
+<td>同上</td>
+<td>板上杂志封面剪报</td>
+</tr>
+</tbody>
+</table>
+<p>处理方式：全部本地下载（不热链），<code>width/height/loading=lazy/decoding=async</code>，
+CSS 做古旧照片滤镜（sepia/grayscale/contrast）+ 网点叠层，<strong>不修改原图文件</strong>。</p>
+<h2 id="2">2. 自绘部分（无第三方权利）</h2>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>做法</th>
+<th>授权</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纸面/旧纸</td>
+<td>CSS 渐变 + 内联 SVG <code>feTurbulence</code> 噪点 + 折痕/污渍渐变</td>
+<td>自绘</td>
+</tr>
+<tr>
+<td>墙面/软木板/桌面</td>
+<td>CSS 径向渐变 + 噪点 + 边框与投影</td>
+<td>自绘</td>
+</tr>
+<tr>
+<td>图钉、胶带、红蜡笔圈、收件章</td>
+<td>CSS 圆点/边框/半透明色块</td>
+<td>自绘</td>
+</tr>
+<tr>
+<td>红丝线</td>
+<td>内联 SVG <code>&lt;path&gt;</code>（JS 计算）</td>
+<td>自绘</td>
+</tr>
+<tr>
+<td>木刻档案插画（已弃用）</td>
+<td>原为自绘 SVG，2026-11-02 起改用上述公有领域档案照</td>
+<td>自绘（不再使用）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-ofl">3. 字体授权（OFL）</h2>
+<table>
+<thead>
+<tr>
+<th>字体</th>
+<th>授权</th>
+<th>来源</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bodoni Moda</td>
+<td>SIL OFL 1.1</td>
+<td>Google Fonts</td>
+<td>英文报头 / 标题</td>
+</tr>
+<tr>
+<td>IM Fell English</td>
+<td>SIL OFL 1.1</td>
+<td>Google Fonts</td>
+<td>英文正文/引文</td>
+</tr>
+<tr>
+<td>IM Fell English SC</td>
+<td>SIL OFL 1.1</td>
+<td>Google Fonts</td>
+<td>日期、期号（小型大写）</td>
+</tr>
+<tr>
+<td>Oswald</td>
+<td>SIL OFL 1.1</td>
+<td>Google Fonts</td>
+<td>标签、编号、窄体</td>
+</tr>
+<tr>
+<td>Noto Serif SC</td>
+<td>SIL OFL 1.1</td>
+<td>Google Fonts</td>
+<td>中文标题与正文</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>只通过 <code>fonts.googleapis.com</code> 引用，不下载、不再分发字体文件。</li>
+<li>断网/被墙时回退系统衬线（Georgia / Songti SC / SimSun），版面不塌。</li>
+</ul>
+<h2 id="4">4. 若以后要再加一手素材</h2>
+<p>候选与注意事项（登记用）：</p>
+<ul>
+<li>V&amp;A Collections：IIIF 图像可用，但<strong>逐件看授权</strong>（部分 © V&amp;A，仅非商业/教育）。</li>
+<li>Met Open Access：<code>isPublicDomain: true</code> 的物件为 CC0；API 返回里带该字段。</li>
+<li>British Library：需区分 "public domain" 与 "Free Images" 授权条款。</li>
+<li>Wikimedia Commons：本环境可经 <code>commons.wikimedia.org/w/api.php</code> 取图；<strong>每件必须核 <code>LicenseShortName</code> 与原始出处</strong>。</li>
+</ul>
+<p>任何新增都必须：记录文件名、来源 URL、作者、年份、许可证原文、验证日期，写回本文件与 <code>src/work/素材清单.md</code>。</p>
+<h2 id="5-s5">5. 给 S5 的约束</h2>
+<ul>
+<li>图片只用 <code>assets/</code> 下的本地文件；<code>index.html</code> 不出现外部 <code>&lt;img src="http…"&gt;</code>。</li>
+<li>页面脚注注明：虚构刊名与案件；历史照片为公有领域示例。</li>
+</ul>
+</article>
+</body>
+</html>

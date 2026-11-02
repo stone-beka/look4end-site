@@ -3,18 +3,316 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>（改我：时代名）</title>
-<meta name="description" content="（改我：一句话）">
+<title>煤气灯下的侦探 · 1891 — 点灯人失踪案</title>
+<meta name="description" content="1880–1900 煤气灯时代的侦探美学：报纸证据板、四份关键剪报、红丝线，以及一桩虚构的点灯人失踪案。">
+<meta name="theme-color" content="#0F0D0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Oswald:wght@500;700&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap">
 <link rel="stylesheet" href="era.css">
-<link rel="stylesheet" href="entry.css">
 </head>
-<body class="era-template">
-<main class="era">
-  <p class="era__kicker">（改我：年代）</p>
-  <h1 class="era__title">（改我：时代名）</h1>
-  <p class="era__lead">整页都是这个时代的画布。把占位换成你自己的构图。</p>
-  <p><a class="era__link" href="notes/index.html">设计笔记 →</a></p>
-  <p><a class="era__link" href="../../">← 回时间门</a></p>
+<body data-state="board" data-case="">
+
+<a class="skip" href="#board">跳到证据板</a>
+
+<header class="hud">
+  <a class="hud__back" href="../../">← 时间门</a>
+  <span class="hud__era">煤气灯下的侦探 · 1891</span>
+  <span class="hud__hint" id="hint">点击红圈里的报纸 · <kbd>ESC</kbd> 返回</span>
+</header>
+
+<main class="board" id="board">
+  <!-- 事务所内景：墙面 / 窗 / 文件柜 / 书架 / 吊灯 / 软木板 / 桌面 -->
+  <div class="room" aria-hidden="true">
+    <div class="room__wall"></div>
+    <div class="room__window"></div>
+    <div class="room__shelf"></div>
+    <div class="room__cabinet"></div>
+    <div class="room__lamp"></div>
+    <div class="room__board"></div>
+    <div class="room__desk"></div>
+  </div>
+
+  <!-- 背景剪报：氛围与干扰项，不可点 -->
+  <ol class="clips" aria-hidden="true">
+    <li class="clip" style="--x:15.5%;--y:62%;--r:-4deg;--w:15rem">
+      <p class="clip__kicker">WEATHER</p>
+      <p class="clip__h">Dense fog from the river.</p>
+      <p class="clip__p">The lamps were lit early last night; by six o'clock the streets were blind.</p>
+      <span class="clip__pin" data-pin="clip-a"></span>
+    </li>
+    <li class="clip" style="--x:74%;--y:9.5%;--r:3deg;--w:13rem">
+      <p class="clip__kicker">SHIPPING</p>
+      <p class="clip__h">ARRIVALS — the <i>Perseverance</i></p>
+      <p class="clip__p">From Rotterdam, 40 cases of oil and one passenger unaccounted for.</p>
+      <span class="clip__pin" data-pin="clip-b"></span>
+    </li>
+    <li class="clip" style="--x:76%;--y:66%;--r:-3deg;--w:14rem">
+      <p class="clip__kicker">LOST</p>
+      <p class="clip__h">LOST — a brown dog.</p>
+      <p class="clip__p">Answers to "Cinder". Reward at the Blue Boar, Fleet Street.</p>
+    </li>
+    <li class="clip" style="--x:15.5%;--y:38%;--r:2deg;--w:16rem">
+      <p class="clip__kicker">ADVERTISEMENT</p>
+      <p class="clip__h">DR. HALLOWAY'S TONIC.</p>
+      <p class="clip__p">For the nerves, the liver, and the sleeplessness of modern life. 1s. 1½d.</p>
+    </li>
+    <li class="clip" style="--x:46%;--y:9%;--r:-2deg;--w:12rem">
+      <p class="clip__kicker">THEATRE</p>
+      <p class="clip__h">"UNDER THE GASLIGHT."</p>
+      <p class="clip__p">Every evening at 8. The management begs the audience to keep their seats.</p>
+      <span class="clip__pin" data-pin="clip-c"></span>
+    </li>
+    <li class="clip" style="--x:68%;--y:42%;--r:4deg;--w:15rem">
+      <p class="clip__kicker">POLICE NOTICE</p>
+      <p class="clip__h">WHEREAS a lamplighter is missing.</p>
+      <p class="clip__p">Elias Rook, of No. 7 Duke's Yard. Description: thin, left brow scarred.</p>
+    </li>
+    <li class="clip" style="--x:7%;--y:72%;--r:1deg;--w:14rem">
+      <p class="clip__kicker">AUCTION</p>
+      <p class="clip__h">BY ORDER OF THE CROWN.</p>
+      <p class="clip__p">Brass fittings, lamps, and one case of unclaimed umbrellas.</p>
+    </li>
+    <li class="clip" style="--x:58%;--y:74%;--r:-4deg;--w:13rem">
+      <p class="clip__kicker">TRAIN</p>
+      <p class="clip__h">LONDON BRIDGE — departures.</p>
+      <p class="clip__p">6.20 to Blackheath; 6.35 to Greenwich; 6.40 — delayed by fog.</p>
+      <span class="clip__pin" data-pin="clip-d"></span>
+    </li>
+    <li class="clip" style="--x:33%;--y:74%;--r:3deg;--w:12rem">
+      <p class="clip__kicker">OBITUARY</p>
+      <p class="clip__h">On the 12th inst.</p>
+      <p class="clip__p">At his lodgings, Mr. T. P. Wren, cutter of wood-blocks, aged sixty-one.</p>
+    </li>
+    <li class="clip" style="--x:43%;--y:64%;--r:-5deg;--w:14rem">
+      <p class="clip__kicker">LETTER TO THE EDITOR</p>
+      <p class="clip__h">Sir, — The third lamp.</p>
+      <p class="clip__p">Why is it that the poor walk in darkness while the rich sleep in light?</p>
+    </li>
+    <li class="clip clip--head" style="--x:21.5%;--y:3.6%;--r:-3deg;--w:11rem">
+      <p class="clip__kicker">LATE EDITION</p>
+      <p class="clip__mega">THE FOG<br>THICKENS.</p>
+      <span class="clip__pin" data-pin="clip-e"></span>
+    </li>
+    <li class="clip clip--col" style="--x:59%;--y:4.6%;--r:2deg;--w:11rem">
+      <p class="clip__kicker">PARLIAMENT</p>
+      <p class="clip__p">The House rose at half-past eleven. Nothing was decided, as usual, except the hour of the next meeting.</p>
+    </li>
+    <li class="clip clip--ad" style="--x:84%;--y:30%;--r:4deg;--w:8.5rem">
+      <p class="clip__kicker">BY APPOINTMENT</p>
+      <p class="clip__c">LAMPS<br>REPAIRED.</p>
+      <p class="clip__p">Rook &amp; Sons, Duke's Yard.</p>
+    </li>
+    <li class="clip clip--frag" style="--x:35%;--y:46%;--r:-8deg;--w:11rem">
+      <p class="clip__p">…the third lamp was found cold at six o'clock, and the ladder gone…</p>
+    </li>
+    <li class="clip clip--col" style="--x:2.5%;--y:75%;--r:3deg;--w:10.5rem">
+      <p class="clip__kicker">COURT</p>
+      <p class="clip__p">A man was remanded on a charge of loitering with intent. He gave the name of Elias.</p>
+    </li>
+    <li class="clip clip--head" style="--x:83%;--y:80%;--r:-5deg;--w:10.5rem">
+      <p class="clip__kicker">STOP PRESS</p>
+      <p class="clip__mega">A WITNESS<br>WANTED.</p>
+    </li>
+    <li class="clip clip--photo" style="--x:72%;--y:50%;--r:5deg;--w:8.5rem">
+      <img src="assets/hanbury-street-1888.jpg" width="447" height="680" loading="lazy" decoding="async" alt="1888 年伦敦 Hanbury Street 的街景照片。">
+      <span class="clip__cap">Hanbury St., 1888 · PD</span>
+      <span class="clip__pin" data-pin="clip-f"></span>
+    </li>
+    <li class="clip clip--photo" style="--x:46%;--y:79%;--r:-7deg;--w:11rem">
+      <img src="assets/pranzini-1887.jpg" width="960" height="671" loading="lazy" decoding="async" alt="1887 年巴黎警方档案照的局部。">
+      <span class="clip__cap">Archives, 1887 · PD</span>
+    </li>    <li class="clip clip--ink" style="--x:57%;--y:1.6%;--r:3deg;--w:9rem">
+      <img src="assets/paget-holmes.jpg" width="960" height="738" loading="lazy" decoding="async" alt="西德尼·帕吉特绘福尔摩斯像，钢笔与淡墨。">
+      <span class="clip__cap">S. Paget · “Sherlock Holmes” · PD</span>
+    </li>
+    <li class="clip clip--cover" style="--x:86.5%;--y:53%;--r:-3deg;--w:9rem">
+      <img src="assets/strand-1891-cover.jpg" width="1168" height="1713" loading="lazy" decoding="async" alt="《The Strand Magazine》1891 年 7 月号封面，伦敦街景钢笔插图。">
+      <span class="clip__cap">The Strand · July 1891 · PD</span>
+    </li>  </ol>
+
+  <!-- 四份关键报纸 -->
+  <section class="papers" aria-label="四份关键报纸">
+
+    <!-- 01 -->
+    <article class="paper" id="case-1" data-case="1" style="--x:5%;--y:10%;--r:-2.2deg;--w:25rem">
+      <span class="paper__under paper__under--a" aria-hidden="true"></span>
+      <span class="paper__under paper__under--b" aria-hidden="true"></span>
+      <a class="paper__hit" href="#/case/1" aria-label="打开《The Evening Lantern》：第三盏灯没有亮">
+        <header class="paper__top">
+          <span class="paper__est">EST. 1891 · LONDON</span>
+          <span class="paper__name">THE EVENING LANTERN</span>
+          <span class="paper__meta">LONDON · 14 NOV 1891 · No. 3,182 · ONE PENNY</span>
+        </header>
+        <span class="paper__kicker">THE THIRD LAMP</span>
+        <h2 class="paper__headline">第三盏灯<br>没有亮</h2>
+        <p class="paper__deck">点灯人 Elias Rook 在雾夜失踪，只留下一盏没有点燃的灯、一架倒下的梯子，和地上半截红蜡笔。</p>
+        <p class="paper__teaser">Where the lamps touch, a man may be seen. Between them, he is only heard…</p>
+        <span class="paper__read">READ THE CASE →</span>
+      </a>
+      <span class="paper__pin" data-pin="case-1" aria-hidden="true"></span>
+      <span class="paper__stamp" aria-hidden="true">RECEIVED<br>14 NOV 1891</span>
+      <div class="paper__article">
+        <a class="paper__close" href="#/" aria-label="退回证据板">← 退回证据板 <kbd>ESC</kbd></a>
+        <h1 class="article__title" tabindex="-1">第三盏灯没有亮</h1>
+        <p class="article__meta">THE EVENING LANTERN · 1891 年 11 月 14 日 · 第 3,182 期 · 一便士</p>
+        <div class="article__body">
+          <p>本报昨晚接报：皇后街的点灯人 <b>Elias Rook</b> 于六时四十分左右失踪。这条街上共有十一盏煤气灯，他每晚自南向北，逐一点燃。昨晚他点到了第二盏，第三盏——没有亮。</p>
+          <p>巡夜人在巷口发现他的梯子倒着。灯罩是干的，灯芯是冷的，玻璃上没有一丝烟痕。地面落着半截红蜡笔，蜡笔旁是半张排班表，纸边被人撕去。</p>
+          <h3>时间线</h3>
+          <p>6.00 雾起，河面先白。6.12 第二盏灯亮。6.20 有人看见他扶梯子。6.40 第三盏灯未亮。7.05 巡夜人报案。</p>
+          <figure class="article__photo article__photo--plate">
+            <div class="article__photo-frame">
+              <img src="assets/gas-lamp-design.jpg" width="960" height="1440" loading="lazy" decoding="async"
+                   alt="19 世纪煤气灯灯头与灯柱的设计图，纸上线条与阴影。">
+            </div>
+            <figcaption class="article__caption">煤气灯灯头与灯柱的设计图（公有领域，Google Art Project／Wikimedia Commons）。光不是均匀的，它是被器具塑形的。</figcaption>
+          </figure>
+          <blockquote class="article__quote">「点灯不是照亮一座城，是在黑里标出几个点。」<cite>— 一位老点灯人对本报说</cite></blockquote>
+          <p>这话并不夸张。煤气灯的光斑只有六到八米宽，灯与灯之间约隔三十米。人走在灯下是清楚的；一跨进两盏灯之间，就只剩个影子。失踪发生的地方，恰好是这条街最长的两个光斑之间。</p>
+          <p>本报昨夜沿街数过：十一盏灯里，三盏的玻璃有裂纹，两盏的编号牌松动。灯夫每夜要走两英里，点灯、熄灯各一遍；他熟悉每一盏灯的火苗，就像水手熟悉潮汐。这样的人不会平白消失——除非有人先一步，替他把灯熄了。</p>
+          <p>读者若在灯下读到此处，不妨抬头看看离你最近的那盏灯：它照亮的范围，正是这桩案子的范围。</p>
+          <h3>本报的看法</h3>
+          <p>这桩案子的新闻价值，不在于「一个人不见了」，而在于<strong>一个人的职业决定了他必须站在光与暗的交界处</strong>。我们关于「夜」的想象，正是被这样的交界塑造出来的。</p>
+          <p class="article__clue">线 索：第三盏灯的黄铜编号牌被拧走了。那上面刻着 <b>1891-07</b>。</p>
+          <p class="article__note">（本版刊名与人物均为虚构；版式参考 19 世纪英国晚报。）</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="paper" id="case-2" data-case="2" style="--x:34.5%;--y:9%;--r:1.6deg;--w:22.5rem">
+      <span class="paper__under paper__under--a" aria-hidden="true"></span>
+      <span class="paper__under paper__under--b" aria-hidden="true"></span>
+      <a class="paper__hit" href="#/case/2" aria-label="打开《The Illustrated Constable》：编号 1891-07">
+        <header class="paper__top">
+          <span class="paper__est">EST. 1889 · LONDON</span>
+          <span class="paper__name">THE ILLUSTRATED CONSTABLE</span>
+          <span class="paper__meta">No. 47 · SATURDAY, 21 NOV 1891 · TWO PENCE</span>
+        </header>
+        <span class="paper__kicker">FILE No. 1891-07</span>
+        <h2 class="paper__headline">编号<br>1891-07</h2>
+        <p class="paper__deck">一桩没有照片的失踪案，只能靠一张木刻面孔、一份档案和目击者的几句描述。</p>
+        <p class="paper__teaser">The woodcut does not ask to be believed. It asks to be recognised.</p>
+        <span class="paper__read">READ THE CASE →</span>
+      </a>
+      <span class="paper__pin" data-pin="case-2" aria-hidden="true"></span>
+      <div class="paper__article">
+        <a class="paper__close" href="#/" aria-label="退回证据板">← 退回证据板 <kbd>ESC</kbd></a>
+        <h1 class="article__title" tabindex="-1">编号 1891-07</h1>
+        <p class="article__meta">THE ILLUSTRATED CONSTABLE · 1891 年 11 月 21 日 · 第 47 期 · 两便士</p>
+        <div class="article__body">
+          <p>警方档案里，Elias Rook 没有照片。那个年代，照片是给「值得拍的人」拍的：名人、罪犯、死者。一个点灯人不在其中。于是本报从警方档案里借出一张同时代的档案照——从此这张面孔开始出现在街头。</p>
+                    <figure class="article__photo">
+            <div class="article__photo-frame">
+              <img src="assets/pranzini-1887.jpg" width="960" height="671" loading="lazy" decoding="async"
+                   alt="1887 年巴黎警方对 Henri Pranzini 的档案照，正面与侧面，带编号，黑白。">
+            </div>
+            <figcaption class="article__caption">档案照示例：1887 年巴黎警方对 Henri Pranzini 的档案照（公有领域，Wikimedia Commons／Préfecture de Police, Paris）。编号、正面、侧面、身高——档案先要能核对，其次才谈得上像。</figcaption>
+          </figure>
+          <h3>木刻的语言</h3>
+          <p>当时的报纸插图不是照片，是木刻版：刻工在黄杨木横断面上刻线，再上机印刷。它不追求「像照片」，它追求<strong>可辨认</strong>：一道疤、一只耳、一撮头发，都刻成可以核对的记号。</p>
+          <p>档案照的规矩也类似：正面、侧面、编号、身高、职业。面孔被折叠成几栏信息——这恰恰是那个时代对「证据」的理解：不是故事，是条目。</p>
+          <p>木口木刻的版子用黄杨木横断面，刻工先在纸上起稿，再反贴上版，用推刀一线一线刻出来。一块版可以印上几千份；印完拆版，木头还可以再刻别的。面孔于是被复制、传阅、钉在墙上——这就是「通缉」最早的工业化。</p>
+          <p>本报附上两名目击者的描述，供读者核对：面包师说他「中等身材，走路很快」；巡夜人说他「左眉有疤，右手提灯」。两份描述唯一的共同点，是那盏灯。</p>
+          <p class="article__clue">线 索：档案写着「左眉旧疤」。但皇后街的面包师说，那晚经过他铺子的人，脸上没有疤。</p>
+          <p class="article__note">（本版刊名与人物均为虚构；档案照为公有领域历史照片，仅作版式示例。）</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="paper" id="case-3" data-case="3" style="--x:63%;--y:13.5%;--r:-1.4deg;--w:24.5rem">
+      <span class="paper__under paper__under--a" aria-hidden="true"></span>
+      <span class="paper__under paper__under--b" aria-hidden="true"></span>
+      <a class="paper__hit" href="#/case/3" aria-label="打开《The Graphic Ledger》：一页纸的骨与肉">
+        <header class="paper__top">
+          <span class="paper__est">EST. 1884 · LONDON</span>
+          <span class="paper__name">THE GRAPHIC LEDGER</span>
+          <span class="paper__meta">VOL. IX · WEEKLY · SATURDAY, 28 NOV 1891 · SIXPENCE</span>
+        </header>
+        <span class="paper__kicker">THE MAKING OF A PAGE</span>
+        <h2 class="paper__headline">一页纸的<br>骨与肉</h2>
+        <p class="paper__deck">在读者读到新闻之前，一页报纸先要在铅字、栏线和木刻之间被「建造」一遍。</p>
+        <p class="paper__teaser">A page is a machine made of type, rule, and ink.</p>
+        <span class="paper__read">READ THE CASE →</span>
+      </a>
+      <span class="paper__pin" data-pin="case-3" aria-hidden="true"></span>
+      <span class="paper__stamp" aria-hidden="true">FILE<br>No. 47</span>
+      <div class="paper__article">
+        <a class="paper__close" href="#/" aria-label="退回证据板">← 退回证据板 <kbd>ESC</kbd></a>
+        <h1 class="article__title" tabindex="-1">一页纸的骨与肉</h1>
+        <p class="article__meta">THE GRAPHIC LEDGER · 1891 年 11 月 28 日 · 第 IX 卷 · 六便士</p>
+        <div class="article__body">
+          <p>本报的排版房在夜里最忙。排字工从字架上一枚枚取铅字，排成栏；版房把木刻版嵌进版心；机器一压，油墨从凸起的字面转到纸上——这就是一页报纸的骨与肉。</p>
+          <h3>四级层级</h3>
+          <p>报头（masthead）最大，是报纸的招牌；其下是日期、期号、价格；再下是窄体大写的大标题；最后才是栏题、正文与图注。只有四级，没有中间层。读者扫一眼标题，就知道今天要不要读下去。</p>
+          <h3>为什么是木刻与网点</h3>
+          <p>版面上的图不是照片。木口木刻能刻出极细的线，交叉排线就是灰；到了九十年代，网点开始出现，可油墨与纸张都很粗，网点也就变成了肉眼可见的颗粒。</p>
+          <p>一栏约排二十八字，六号字；标题用窄体大写，字号是正文的三到四倍。栏线不是装饰，是分界：读者沿着一栏读下去，眼睛不必在整版上找路。广告与新闻混排，是因为版面按「行」计价，而不是按「内容」排版。</p>
+          <p>所以报纸的秩序是一种经济秩序：先定栏宽，再定字号，最后才轮到内容。今天网页上的栅格，本质上还是这套逻辑的远亲。</p>
+          <blockquote class="article__quote">「一页纸的秩序，是先把混乱切成栏，再把栏排成行。」<cite>— 本报排版房</cite></blockquote>
+          <p class="article__clue">线 索：警方拿到了点灯人的排班表。表上的涂改是<b>蓝黑</b>油墨，而本报与警局用的是<b>黑棕</b>。有人用另一种油墨改过这张表。</p>
+          <p class="article__note">（本版刊名与人物均为虚构；版式参考 The Graphic / Illustrated London News。）</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="paper" id="case-4" data-case="4" style="--x:19%;--y:53%;--r:2.4deg;--w:27rem">
+      <span class="paper__under paper__under--a" aria-hidden="true"></span>
+      <span class="paper__under paper__under--b" aria-hidden="true"></span>
+      <a class="paper__hit" href="#/case/4" aria-label="打开《The Strand Casebook》：侦探为什么在 1891 年流行">
+        <header class="paper__top">
+          <span class="paper__est">EST. 1891 · LONDON</span>
+          <span class="paper__name">THE STRAND CASEBOOK</span>
+          <span class="paper__meta">No. 11 · DECEMBER 1891 · ONE SHILLING</span>
+        </header>
+        <span class="paper__kicker">THE READER AS DETECTIVE</span>
+        <h2 class="paper__headline">侦探为什么<br>在 1891 年流行</h2>
+        <p class="paper__deck">不是因为犯罪变多了，而是因为读者第一次被邀请，站到调查者的位置上。</p>
+        <p class="paper__teaser">The reader is the fifth investigator.</p>
+        <span class="paper__read">READ THE CASE →</span>
+      </a>
+      <span class="paper__pin" data-pin="case-4" aria-hidden="true"></span>
+      <div class="paper__article">
+        <a class="paper__close" href="#/" aria-label="退回证据板">← 退回证据板 <kbd>ESC</kbd></a>
+        <h1 class="article__title" tabindex="-1">侦探为什么在 1891 年流行</h1>
+        <p class="article__meta">THE STRAND CASEBOOK · 1891 年 12 月 · 第 11 期 · 一先令</p>
+        <div class="article__body">
+          <p>1887 年，一位「非官方私家侦探」在《血字的研究》里登场。四年后，他已经在杂志上连载，读者按月等着看他如何把零散的细节排成一条线。侦探取代罪犯，成为故事的主角——这是阅读趣味的转向，也是城市生活方式的转向。</p>
+          <figure class="article__photo article__photo--ink">
+            <div class="article__photo-frame">
+              <img src="assets/paget-empty-house.jpg" width="685" height="806" loading="lazy" decoding="async"
+                   alt="西德尼·帕吉特为《空屋》所作钢笔插图：福尔摩斯与华生在书桌前。">
+            </div>
+            <figcaption class="article__caption">西德尼·帕吉特（Sidney Paget）为《空屋》所作插图（公有领域，Wikimedia Commons）。人物、壁炉、书桌与烟斗——这才是读者记住的 1891 年。</figcaption>
+          </figure>
+          <h3>谜题是一种邀请</h3>
+          <p>侦探小说的结构，本质上是<strong>把读者放进调查者的位置</strong>：先给碎片，再给时间，最后给一个可以回看整条推理的「揭示」。读者不是旁观者，是第二个（或第五个）调查者。</p>
+          <p>本报每月一日出版，读者按月等待下一期。连载的妙处在于：谜题被切成小份，读者带着上一期的疑问过一个月，再带着新的疑问离开。侦探不是一次讲完的，他是被养大的。</p>
+          <h3>红线钉板是现代发明</h3>
+          <p>把剪报、照片和图钉用红线连起来，是二十世纪电影与漫画给「调查者大脑」的外化图像。1891 年的人没有这样的板子——他们有的是剪贴簿、笔记本和报馆的档案柜。本页使用红线，是一种<strong>现代的转译</strong>：让今天的读者一眼看懂「这些碎片正在被连起来」。</p>
+          <blockquote class="article__quote">「你要做的不是猜，是把每一条线都指出来。」<cite>— 本报连载主人公语</cite></blockquote>
+          <p class="article__clue">线 索：本报收到一位读者的剪贴簿，其中一页被整页撕去——留下的订书孔，恰好是十一处，与皇后街的十一盏灯数目相同。</p>
+          <p class="article__note">（本版刊名与人物均为虚构；红丝线钉板为二十世纪侦探影像图式，本页有意作为现代转译。）</p>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <svg class="threads" id="threads" aria-hidden="true" focusable="false"></svg>
+
+  <aside class="case-tag" aria-hidden="true">
+    <span class="case-tag__no">CASE № 1891-11</span>
+    <span class="case-tag__name">THE LAMPLIGHTER</span>
+    <span class="case-tag__status">STATUS · OPEN</span>
+    <span class="case-tag__note">虚构案件 · 版式参考 19 世纪报刊 · 红线为现代转译</span>
+  </aside>
+
 </main>
+
+<script src="era.js"></script>
 </body>
 </html>

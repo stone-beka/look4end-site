@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术配方：gaslight-1891 · （改我：时代名）</title>
+<link rel="stylesheet" href="../era.css">
+<link rel="stylesheet" href="doc.css">
+</head>
+<body class="doc">
+<header class="doc__bar"><a href="../">← 本时代</a><a href="index.html">目录</a></header>
+<article class="doc__body">
+<h1 id="gaslight-1891">技术配方：gaslight-1891</h1>
+<blockquote>
+<p>S4 产物。每个配方给出：解决什么 → 可复制代码 → 坑 → 兼容性/降级。
+代码在 S5 会直接落进 <code>era.css</code> / <code>era.js</code>；这里保留可复用骨架。</p>
+</blockquote>
+<h2 id="1-svg-feturbulence">1. 纸纹（SVG feTurbulence 噪点）</h2>
+<p><strong>解决</strong>：让 CSS 纸面有印刷颗粒，而不是纯色块。</p>
+<pre><code class="language-css">--g-noise: url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'&gt;&lt;filter id='n'&gt;&lt;feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/&gt;&lt;/filter&gt;&lt;rect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/&gt;&lt;/svg&gt;&quot;);
+
+.paper::after {
+  content: &quot;&quot;; position: absolute; inset: 0; pointer-events: none;
+  background-image: var(--g-noise); opacity: .07;
+  mix-blend-mode: multiply;
+}
+</code></pre>
+<p><strong>坑</strong>：<code>#</code> 在 data-URI 里必须写成 <code>%23</code>；<code>opacity</code> 放 overlay 而不是 rect，方便统一调。
+<strong>兼容性</strong>：<code>feTurbulence</code> 与 <code>mix-blend-mode</code> 在 Baseline 2020+ 全绿；不支持时只是少了颗粒，版面不塌。</p>
+<h2 id="2">2. 墙面光斑 + 暗角</h2>
+<p><strong>解决</strong>：单点煤气灯照明，页面不是均匀亮度。</p>
+<pre><code class="language-css">.board::before { /* 光斑 */
+  content: &quot;&quot;; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 38% 30%, rgba(227,182,90,.20), transparent 70%),
+    radial-gradient(38% 40% at 72% 64%, rgba(199,154,75,.10), transparent 72%);
+}
+.board::after { /* 暗角 */
+  content: &quot;&quot;; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 45%, transparent 55%, rgba(0,0,0,.65) 100%);
+}
+</code></pre>
+<p><strong>坑</strong>：两层都要 <code>pointer-events:none</code>，否则挡住报纸点击。
+<strong>降级</strong>：纯色底 + 暗角仍成立。</p>
+<h2 id="3">3. 丝线层（按图钉坐标画二次贝塞尔）</h2>
+<p><strong>解决</strong>：线从图钉到图钉，带自然下垂；窗口变化时重算。</p>
+<pre><code class="language-js">function pathFor(a, b) {
+  const sag = Math.min(60, Math.hypot(b.x - a.x, b.y - a.y) * 0.18);
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 + sag;
+  return `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`;
+}
+// 锚点：getBoundingClientRect() + scroll 偏移
+function anchor(el) {
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+</code></pre>
+<p><strong>坑</strong>：<code>getBoundingClientRect</code> 受 <code>transform: rotate</code> 影响——图钉元素本身不旋转（放在被旋转容器外或单独定位），否则坐标会偏。
+<strong>降级</strong>：<code>prefers-reduced-motion</code> 时不播放 dash 动画，直接显示线。</p>
+<h2 id="4-flip">4. 聚焦推近（FLIP）</h2>
+<p><strong>解决</strong>：从"板上的位置/尺寸"平滑过渡到"居中的阅读尺寸"，不糊、不闪。</p>
+<pre><code class="language-js">function openCase(el) {
+  const first = el.getBoundingClientRect();
+  el.classList.add(&quot;is-focused&quot;);            // fixed + 居中尺寸
+  const last = el.getBoundingClientRect();
+  const dx = first.left - last.left, dy = first.top - last.top;
+  const sx = first.width / last.width, sy = first.height / last.height;
+  el.style.transformOrigin = &quot;top left&quot;;
+  el.style.transform = `translate(${dx}px,${dy}px) scale(${sx},${sy})`;
+  requestAnimationFrame(() =&gt; {
+    el.style.transition = &quot;transform var(--g-dur-zoom) var(--g-ease)&quot;;
+    el.style.transform = &quot;none&quot;;
+  });
+}
+</code></pre>
+<p><strong>坑</strong>：切换 class 会让内部内容重排（teaser → 全文），高度变化大；先固定 <code>height: 88vh; overflow:auto</code>，再 FLIP。
+<strong>降级</strong>：reduced-motion 时跳过 FLIP，直接加 class；<code>transform</code> 需在过渡结束后清空，避免影响内部 fixed 元素。</p>
+<h2 id="5">5. 撕边/剪报感（不引入图片）</h2>
+<p><strong>解决</strong>：剪报不是规整卡片。</p>
+<pre><code class="language-css">.clip {
+  clip-path: polygon(0.4% 0, 100% 0.3%, 99.6% 100%, 0 99.6%);
+  box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.06) inset;
+}
+</code></pre>
+<p><strong>坑</strong>：<code>clip-path</code> 会裁掉外阴影——阴影要放在父层或用 <code>filter: drop-shadow()</code>。
+<strong>兼容性</strong>：<code>clip-path</code> Baseline 2021+；不支持时是矩形，仍可读。</p>
+<h2 id="6">6. 古旧照片滤镜（公有领域历史照片）</h2>
+<p><strong>解决</strong>：真实的 19 世纪照片直接放上来会"太新"，需要压成印刷品。</p>
+<pre><code class="language-css">.figure img { filter: sepia(.55) grayscale(.35) contrast(1.18) brightness(.92); }
+.figure::after {
+  content: &quot;&quot;; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(#1a1208 .7px, transparent .8px);
+  background-size: 3px 3px;
+  opacity: .22; mix-blend-mode: multiply;
+}
+</code></pre>
+<p><strong>坑</strong>：网点层要覆盖在图片上（<code>inset:0</code> 的伪元素 + <code>mix-blend-mode:multiply</code>），不要用背景图；否则会把纸底也网点化。
+<strong>降级</strong>：不支持 <code>mix-blend-mode</code> 时只是少了网点，照片仍可读。</p>
+<h2 id="65">6.5 报纸碎片的多套排版</h2>
+<p><strong>解决</strong>：不要让所有剪报长一个样。</p>
+<ul>
+<li><code>.clip--head</code>：只有大字标题（号外）。</li>
+<li><code>.clip--col</code>：两栏正文（议会/法庭消息）。</li>
+<li><code>.clip--ad</code>：带粗边框的分类广告。</li>
+<li><code>.clip--frag</code>：撕剩的细长残片（不规则 clip-path）。</li>
+<li><code>.clip--photo</code>：照片 + 图注（公有领域照片 + 滤镜）。</li>
+</ul>
+<p><strong>坑</strong>：<code>clip-path</code> 裁掉外阴影，阴影要用 <code>filter: drop-shadow</code> 或父层承担。</p>
+<h2 id="7-reduced-motion">7. reduced-motion</h2>
+<pre><code class="language-css">@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</code></pre>
+<p><strong>坑</strong>：只靠 CSS 不够——JS 的 FLIP 也要判断 <code>matchMedia("(prefers-reduced-motion: reduce)").matches</code> 并直接跳过。</p>
+<h2 id="8-mdn-baseline">8. 兼容性结论（出处：MDN Baseline 标注）</h2>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Baseline</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clip-path</code></td>
+<td>2021 widely available</td>
+<td>可用，降级为矩形</td>
+</tr>
+<tr>
+<td><code>mix-blend-mode</code></td>
+<td>2020 widely available</td>
+<td>可用，降级为无颗粒</td>
+</tr>
+<tr>
+<td>CSS <code>column-count</code></td>
+<td>2017 widely available</td>
+<td>可用</td>
+</tr>
+<tr>
+<td>SVG <code>feTurbulence</code></td>
+<td>长期支持</td>
+<td>可用</td>
+</tr>
+<tr>
+<td><code>history.pushState</code> + <code>popstate</code></td>
+<td>长期支持</td>
+<td>可用</td>
+</tr>
+<tr>
+<td><code>matchMedia</code></td>
+<td>长期支持</td>
+<td>可用</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：本表按 MDN 的 Baseline 状态记录；S6 会在真实浏览器里跑交互链路验证。</p>
+</blockquote>
+<h2 id="9-clip-path-svg-mask">9. 毛边（clip-path + SVG mask 双层）</h2>
+<pre><code class="language-css">--g-torn: url(&quot;data:image/svg+xml;utf8,&lt;svg ...&gt;&lt;filter id='t'&gt;&lt;feTurbulence .../&gt;&lt;feDisplacementMap scale='10'/&gt;&lt;/filter&gt;&lt;rect fill='black'/&gt;&lt;rect x='5' y='5' fill='white' filter='url(%23t)'/&gt;&lt;/svg&gt;&quot;);
+.paper__hit { mask-image: var(--g-torn); mask-size: 100% 100%; clip-path: polygon(/* 不规则边 */); }
+</code></pre>
+<p><strong>坑</strong>：<code>#</code> 要写成 <code>%23</code>；mask 会裁掉子元素，图钉/贴纸要放在被 mask 的容器之外。
+<strong>降级</strong>：不支持 mask 时只剩 clip-path，仍是毛边。</p>
+<h2 id="10">10. 翘边阴影与污渍</h2>
+<ul>
+<li>翘边：在纸内放一个 <code>z-index:-1</code> 的覆盖层，底部左右各一个 <code>radial-gradient</code> 黑色柔和块（<code>mix-blend-mode:multiply</code>）。</li>
+<li>污渍：同一层叠加茶渍圆环（<code>transparent 52%, rgba(…,.16) 54% 60%, transparent</code>）+ 墨点小圆，全部 multiply。</li>
+<li>纸边残字：<code>writing-mode: vertical-rl</code> 的细条，左右各一，位置超出纸边被 mask 裁掉一半。</li>
+</ul>
+<h2 id="11">11. 高密度排印与油墨晕染</h2>
+<pre><code class="language-css">.article__body { line-height:1.5; letter-spacing:-.012em; font-weight:500; }
+.paper__deck, .article__body { text-shadow: 0 0 .35px rgba(25,20,16,.5), 0 0 .8px rgba(25,20,16,.22); }
+.paper__top, .article__meta { border-bottom: 3px double var(--g-ink); }
+.article__body h3 { border-top:1px solid; border-bottom:1px solid; text-align:center; }
+</code></pre>
+<p><strong>坑</strong>：text-shadow 别超过 1px，否则正文发糊；中文行高低于 1.45 会挤。</p>
+</article>
+</body>
+</html>
