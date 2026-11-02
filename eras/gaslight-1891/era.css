@@ -1058,3 +1058,15 @@ body[data-state="board"] .paper__kicker {
 
 /* 位置/尺寸令牌的默认值（实际值由 index.html 的 style 内联覆盖） */
 :root { --x: 0%; --y: 0%; --r: 0deg; --w: 24rem; --sk: 0deg; }
+
+/* 第九轮：拼贴块错位排布，填满阅读区 */
+.scrap--figure { width: 40%; margin-left: 56%; margin-top: -2.2rem; }
+.scrap--quote { width: 56%; margin-left: 0; margin-top: -1.2rem; }
+.scrap--tail { width: 56%; margin-left: 40%; margin-top: -1rem; }
+.article__photo--ink .article__photo-frame { background: #DED0B4; }
+.scrap--figure .article__photo-frame img { max-height: 42vh; object-fit: contain; }
+
+/* 拼贴块不要压住正文：只留极小搭边 */
+.scrap--figure { margin-top: -.4rem; }
+.scrap--quote { margin-top: -.8rem; }
+.scrap--tail { margin-top: -.8rem; }
