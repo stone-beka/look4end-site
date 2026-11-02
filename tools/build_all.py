@@ -145,6 +145,28 @@ def check_products(eras):
     return failures
 
 
+def check_workflow_requirements(eras):
+    """published 且声明了 notes 的时代，src/notes 里必须有 01-/02- 源（考据 / 设计系统）。
+
+    这是"跳过考据直接上线"的兜底；自定义构建（没有 src/notes 目录）不在此约束内。
+    """
+    failures = []
+    for era in eras:
+        if era["status"] != "published" or "notes" not in era:
+            continue
+        src_notes = os.path.join(era["_dir"], "src", "notes")
+        if not os.path.isdir(src_notes):
+            continue
+        names = [n for n in os.listdir(src_notes) if n.endswith(".md")]
+        for prefix, label in (("01-", "考据"), ("02-", "设计系统")):
+            if not any(n.startswith(prefix) for n in names):
+                failures.append(
+                    "%s: 缺少 %s源（src/notes/%s*.md）；跳过考据/设计系统不允许 published"
+                    % (era["slug"], label, prefix)
+                )
+    return failures
+
+
 def check_gate(text):
     failures = []
     lower = text.lower()
@@ -194,6 +216,7 @@ def main():
         + check_links(root)
         + check_isolation(root, eras)
         + check_products(eras)
+        + check_workflow_requirements(eras)
     )
     if failures:
         print("\n体检未通过：", file=sys.stderr)

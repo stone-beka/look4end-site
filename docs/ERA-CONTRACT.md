@@ -8,6 +8,13 @@
 `eras/<slug>/` 一个目录，自包含：页面、样式、脚本、素材、Markdown 源、构建脚本、说明。
 时代之间零共享样式 / 零共享脚本 / 零相互引用。
 
+目录里有两类源，别放错：
+
+| 目录 | 内容 | 构建 |
+|---|---|---|
+| `src/work/` | 内部工作产物：立项、验收记录、素材台账 | ❌ 不构建、不上线 |
+| `src/notes/` | 发表笔记的 Markdown 源 | ✅ 构建成 `notes/*.html` |
+
 ## 2. 必需文件
 
 | 文件 | 说明 |
@@ -17,7 +24,7 @@
 | `build.py` | 构建脚本（从 `_template` 复制） |
 | `AGENTS.md` | 本时代的工作说明 |
 
-可选：`era.css`、`era.js`、`entry.css`、`assets/`、`src/`、`notes/`、`motion/`、`verify/`。
+可选：`era.css`、`era.js`、`entry.css`、`assets/`、`src/work/`、`src/notes/`、`notes/`、`motion/`、`verify/`。
 
 ## 3. `era.json`
 
@@ -66,10 +73,23 @@ cp -r eras/_template eras/<slug>
 python tools/build_all.py
 ```
 
-## 7. 学习美学的工作流（骨架，下一步单独出规格）
+## 7. 学习美学的工作流
 
-0 立项 → 1 考据 → 2 设计系统 → 3 素材与授权 → 4 技术配方 → 5 页面实现 → 6 验证 → 7 交付。
-每阶段产物路径与验收门槛见设计文档第 8 节。
+**完整规格**：[`superpowers/specs/2026-11-02-aesthetic-workflow-design.md`](./superpowers/specs/2026-11-02-aesthetic-workflow-design.md)
+
+一句话：一个时代 = 8 个阶段，每阶段固定产物 + 固定门槛 + 固定只读上下文。
+
+```
+S0 立项 → S1 考据 → S2 设计系统 → S3 素材与授权 → S4 技术配方 → S5 页面实现 → S6 验证 → S7 交付
+```
+
+三条贯穿规则：
+
+1. **单阶段原则**：一次会话只推进一个阶段，结束就落盘、跑门槛、停。
+2. **证据优先**：每条结论要么带来源 URL / 实测数值 / 文件路径，要么显式标「未验证」。
+3. **只读启动包**：每阶段只读规格 §7 列出的文件；不读其他时代、不读根层实现。
+
+每个时代的进度写在它自己的 `AGENTS.md` 进度表里，过程证据写在 `src/work/验收记录.md`。
 
 ## 8. 验收命令
 

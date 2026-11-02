@@ -1,6 +1,6 @@
 # 学习美学的工作流（规格）
 
-> 状态：草案（2026-11-02），待用户审阅
+> 状态：已确认并落地（2026-11-02）
 > 前置：多时代架构已上线（`docs/superpowers/specs/2026-11-02-era-architecture-design.md`）
 > 范围：给定一个美学主题，如何从一个念头走到一个可上线的时代包；不包含具体美学内容本身
 
@@ -320,16 +320,14 @@ eras/<slug>/
 6. **跨时代抄风格**：把苏联包的类名/令牌带进新时代。
 7. **一轮做完八个阶段**：上下文混在一起，质量不可控。
 
-## 12. 与现有系统的衔接（实现清单）
+## 12. 与现有系统的衔接（已落地，2026-11-02）
 
-本规格通过时，需要同步做这些小改动（不在本规格内实施）：
-
-1. `eras/_template/` 增加 `src/work/00-立项.md` 与 `src/work/验收记录.md` 模板。
-2. `eras/_template/AGENTS.md` 顶部增加 §6 的阶段进度表。
-3. `docs/ERA-CONTRACT.md` 第 7 节从"骨架"改为指向本规格，并补 `src/work/` 的目录约定。
-4. `WORKFLOW.md` 增加一节"做一个新时代"指向本规格。
-5. 可选：`tools/build_all.py` 增加一条体检——`status:"published"` 的时代必须存在
-   `src/notes/01-美学考据.md` 与 `02-设计系统.md`，否则失败（防止跳过考据直接上线）。
+1. ✅ `eras/_template/` 增加 `src/work/00-立项.md` 与 `src/work/验收记录.md` 模板。
+2. ✅ `eras/_template/AGENTS.md` 顶部增加 §6 的阶段进度表，目录表补 `src/work/`。
+3. ✅ `docs/ERA-CONTRACT.md` 第 7 节改为指向本规格，并补 `src/work/` 的目录约定。
+4. ✅ `WORKFLOW.md` 增加"加一个新时代"指向本规格。
+5. ✅ `tools/build_all.py` 增加体检——published 且声明了 notes 的时代，`src/notes/` 里必须有
+   `01-*.md` 与 `02-*.md`（考据 / 设计系统），否则构建失败。自定义构建（没有 `src/notes/`）不受约束。
 
 ## 13. 试跑计划：`gaslight-1891`（欧洲蒸汽时代 / 侦探风格）
 

@@ -74,11 +74,16 @@ python eras/soviet-1923/build.py      # 或 python tools/build_all.py
 
 ### 加一个新时代
 
+按 **学习美学的工作流** 走，不要一上来写页面：
+
+> 规格：[`docs/superpowers/specs/2026-11-02-aesthetic-workflow-design.md`](docs/superpowers/specs/2026-11-02-aesthetic-workflow-design.md)
+> 一句话：S0 立项 → S1 考据 → S2 设计系统 → S3 素材与授权 → S4 技术配方 → S5 页面实现 → S6 验证 → S7 交付，一次只做一个阶段。
+
 ```bash
 cp -r eras/_template eras/<slug>
-# 改 era.json（slug 必须等于目录名 / order / name / years / summary / status）
-# 改 AGENTS.md、index.html、era.css，写 src/notes/*.md
-python tools/build_all.py             # 门里会自动出现这个时代
+# 改 era.json（slug 必须等于目录名 / order / name / years / summary / status=draft）
+# 写 src/work/00-立项.md（S0），按进度表逐阶段推进
+python tools/build_all.py             # draft 不上门；S7 改成 published 后才出现
 ```
 
 做新时代时**只需要读** `docs/ERA-CONTRACT.md` + `eras/_template/AGENTS.md` + 本时代的 `src/`。

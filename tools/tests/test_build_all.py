@@ -109,6 +109,36 @@ class BuildAllTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertIn("绝对路径", proc.stderr)
 
+    def _add_notes_meta(self, d):
+        meta = os.path.join(d, "era.json")
+        with open(meta, encoding="utf-8") as fh:
+            data = json.load(fh)
+        data["notes"] = {"dir": "notes"}
+        with open(meta, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False)
+
+    def test_published_requires_research_notes(self):
+        d = self.make_era("a-1", 10)
+        self._add_notes_meta(d)
+        src = os.path.join(d, "src", "notes")
+        os.makedirs(src)
+        with open(os.path.join(src, "README.md"), "w", encoding="utf-8") as fh:
+            fh.write("# 总览\n")
+        proc = self.run_build()
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("缺少", proc.stderr)
+
+    def test_research_notes_pass_gate(self):
+        d = self.make_era("a-1", 10)
+        self._add_notes_meta(d)
+        src = os.path.join(d, "src", "notes")
+        os.makedirs(src)
+        for name in ("01-美学考据.md", "02-设计系统.md"):
+            with open(os.path.join(src, name), "w", encoding="utf-8") as fh:
+                fh.write("# %s\n" % name)
+        proc = self.run_build()
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
     def test_code_sample_links_not_checked(self):
         d = self.make_era("a-1", 10)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
