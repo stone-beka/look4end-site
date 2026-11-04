@@ -10,9 +10,9 @@
 ## 从哪儿继续（按优先级）
 
 1. **S7 发布决定**：确认视觉后，把 `eras/gaslight-1891/era.json` 的 `"status": "draft"` 改成 `"published"`，跑 `python tools/build_all.py`，时间门就会列出这个时代、sitemap 收录、`/eras/gaslight-1891/` 可直达。发布靠 `git push` 触发 Cloudflare Pages 自动重建。
-2. **窄屏 390 复检**：最后几轮只改了桌面版式，窄屏截图是改动前拍的。用
-   `node tools/verify/shot-cdp.mjs eras/gaslight-1891/index.html _shots 390 844 board= r1=#/case/1 r2=#/case/2 r3=#/case/3 r4=#/case/4`
-   逐张看，确认无横向溢出（`@media (max-width:900px)` 里已把晚报版式改回单列 flex，但没复检）。
+2. **窄屏 390 复检（做了一半）**：已抽查 `board`、`r1`、`r2` 在 390×844 下无横向溢出、单列版式正常；`r3`（周报三栏）、`r4`（杂志连载）还没拍，用
+   `node tools/verify/shot-cdp.mjs eras/gaslight-1891/index.html _shots 390 844 r3=#/case/3 r4=#/case/4`
+   补齐，逐张看。
 3. **阅读态细节（可选打磨）**：
    - case-4 杂志版：Paget 插图 scrap 在首屏底部被纸张底边裁掉一截。做法参考晚报版（case-1）：把 figure 收进网格右栏，或把插图 `max-height` 压到 30vh 以内。
    - case-3 周报：三栏排完后左下留白偏多，可补一个小图版（铅字/网点）。
