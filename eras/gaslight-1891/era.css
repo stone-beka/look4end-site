@@ -1242,3 +1242,138 @@ body[data-state="board"] .paper__kicker {
   mask-image: var(--g-torn-4); -webkit-mask-image: var(--g-torn-4);
   clip-path: polygon(0 4%, 98% 0, 100% 26%, 97% 48%, 100% 78%, 99% 100%, 0 97%);
 }
+
+/* ============================================================
+   第十二轮：阅读态也按报纸分版（晚报时间线 / 警察档案 / 周报三栏 / 杂志连载）
+   ============================================================ */
+
+.paper.is-focused .paper__article { position: relative; }
+
+/* 四种纸色 */
+.paper--lantern .scrap { background-color: #E7DCC3; }
+.paper--constable .scrap { background-color: #E9E6DC; }
+.paper--ledger .scrap { background-color: #EFE4C9; }
+.paper--strand .scrap { background-color: #E4E2D6; }
+
+/* 页眉条 */
+.paper--lantern .paper__article::before,
+.paper--constable .paper__article::before,
+.paper--ledger .paper__article::before,
+.paper--strand .paper__article::before {
+  display: block; width: 100%;
+  padding: .2rem .2rem .3rem;
+  border-bottom: 3px double var(--g-ink);
+  font-family: var(--g-sans-cond);
+  font-size: .58rem; letter-spacing: .32em;
+  color: var(--g-ink-soft); text-align: center;
+}
+.paper--lantern .paper__article::before { content: "THE EVENING LANTERN · LATE EDITION · 14 NOV 1891"; }
+.paper--constable .paper__article::before { content: "CASE FILE No. 1891-07 · METROPOLITAN POLICE"; }
+.paper--ledger .paper__article::before { content: "THE GRAPHIC LEDGER · VOL. IX · SATURDAY, 28 NOV 1891"; }
+.paper--strand .paper__article::before { content: "THE STRAND CASEBOOK · No. 11 · DECEMBER 1891"; }
+
+/* 大印戳 */
+.paper--lantern .paper__article::after {
+  content: "STOP PRESS"; position: absolute; right: 4%; bottom: 6%;
+  padding: .2rem .5rem; border: 2px solid rgba(142,29,29,.55);
+  font-family: var(--g-sans-cond); font-size: .8rem; letter-spacing: .24em;
+  color: rgba(142,29,29,.55); transform: rotate(-6deg); pointer-events: none;
+}
+.paper--constable .paper__article::after {
+  content: "WANTED"; position: absolute; right: 3%; top: 9%;
+  padding: .15rem .5rem; border: 3px double rgba(142,29,29,.6);
+  font-family: var(--g-sans-cond); font-size: 1.35rem; letter-spacing: .28em;
+  color: rgba(142,29,29,.6); transform: rotate(-9deg); pointer-events: none;
+}
+.paper--ledger .paper__article::after {
+  content: "SET IN BREVIER"; position: absolute; left: 3%; bottom: 4%;
+  font-family: var(--g-fell); font-style: italic; font-size: .62rem;
+  color: rgba(58,47,38,.45); transform: rotate(-2deg); pointer-events: none;
+}
+.paper--strand .paper__article::after {
+  content: "TO BE CONTINUED"; position: absolute; right: 4%; bottom: 5%;
+  font-family: var(--g-fell); font-style: italic; font-size: .68rem;
+  letter-spacing: .16em; color: rgba(58,47,38,.55); pointer-events: none;
+}
+
+/* —— 晚报：时间线版式 —— */
+.paper--lantern .scrap--head { width: 72%; }
+.paper--lantern .scrap--body { width: 100%; margin-left: 0; }
+.paper--lantern .article__body h3 + p {
+  border-top: 2px solid var(--g-ink); border-bottom: 2px solid var(--g-ink);
+  padding: .28rem 0; font-family: var(--g-fell); font-size: .86rem;
+}
+.paper--lantern .scrap--figure { width: 38%; margin-left: 60%; margin-top: -3rem; }
+.paper--lantern .scrap--quote { width: 52%; margin-left: 0; }
+.paper--lantern .scrap--tail { width: 56%; margin-left: 42%; }
+
+/* —— 警察报：档案版式（左文右照） —— */
+.paper.is-focused.paper--constable .paper__article {
+  display: grid;
+  grid-template-columns: 54% 42%;
+  column-gap: 4%;
+  align-items: start;
+}
+.paper--constable .paper__close,
+.paper--constable .paper__article::before,
+.paper--constable .scrap--head,
+.paper--constable .scrap--quote,
+.paper--constable .scrap--tail { grid-column: 1 / -1; }
+.paper--constable .scrap--body { grid-column: 1; width: 100%; margin: 0; }
+.paper--constable .scrap--figure { grid-column: 2; width: 100%; margin: 0; }
+.paper--constable .article__body { column-count: 1; }
+.paper--constable .scrap--head { width: 100%; }
+.paper--constable .scrap--tail { width: 100%; margin-left: 0; }
+.paper--constable .article__photo-frame img { max-height: none; }
+
+/* —— 周报：三栏技术版 —— */
+.paper--ledger .paper__article { display: block; }
+.paper--ledger .scrap--head { width: 100%; }
+.paper--ledger .scrap--body { width: 100%; margin-left: 0; }
+.paper--ledger .article__body {
+  column-count: 3; column-gap: 1.5rem; column-rule: 1px solid rgba(58,47,38,.45);
+}
+.paper--ledger .scrap--tail { width: 58%; margin-left: 40%; }
+
+/* —— 杂志：连载版式（窄栏居中） —— */
+.paper--strand .scrap--head { width: 100%; text-align: center; }
+.paper--strand .scrap--body { width: 100%; margin-left: 0; }
+.paper--strand .article__body { column-count: 1; max-width: 34rem; margin: 0 auto; }
+.paper--strand .scrap--figure { width: 44%; margin-left: 28%; margin-top: -1rem; }
+.paper--strand .scrap--quote { width: 62%; margin-left: 19%; }
+.paper--strand .scrap--tail { width: 66%; margin-left: 17%; }
+
+/* 移动端：一律单栏，避免分版挤坏 */
+@media (max-width: 900px) {
+  .paper.is-focused.paper--constable .paper__article { display: flex; flex-direction: column; }
+  .paper--constable .scrap--body,
+  .paper--constable .scrap--figure { width: 100% !important; margin-left: 0 !important; }
+  .paper--ledger .article__body,
+  .paper--strand .article__body,
+  .paper--lantern .article__body { column-count: 1; }
+  .paper--lantern .scrap--figure,
+  .paper--strand .scrap--figure { width: 100% !important; margin-left: 0 !important; }
+}
+
+/* 晚报：时间线版——左栏正文走两列，右栏图版与引言，首屏不裁图 */
+.paper.is-focused.paper--lantern .paper__article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  column-gap: 2.2rem;
+  align-items: start;
+}
+.paper--lantern .paper__close { grid-column: 1 / -1; }
+.paper--lantern .scrap--head { grid-column: 1 / -1; width: 100%; }
+.paper--lantern .scrap--body { grid-column: 1; width: 100%; margin: 0; }
+.paper--lantern .scrap--figure { grid-column: 2; width: 100%; margin: 0; }
+.paper--lantern .scrap--quote { grid-column: 2; width: 100%; margin: 0; }
+.paper--lantern .scrap--tail { grid-column: 1 / -1; width: 100%; margin: 0; }
+.paper--lantern .scrap--figure .article__photo-frame img { max-height: 34vh; }
+
+@media (max-width: 900px) {
+  .paper.is-focused.paper--lantern .paper__article { display: flex; flex-direction: column; }
+  .paper--lantern .scrap--body,
+  .paper--lantern .scrap--figure,
+  .paper--lantern .scrap--quote,
+  .paper--lantern .scrap--tail { width: 100% !important; margin-left: 0 !important; }
+}
