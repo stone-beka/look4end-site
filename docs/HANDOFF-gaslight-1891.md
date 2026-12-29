@@ -53,7 +53,7 @@
 ## 命令
 
 ```powershell
-cd C:\Users\23077\Desktop\work_place\网页制作工作区
+cd C:\Users\23077\Desktop\temp\tmp31我的网站
 python tools/build_all.py                    # 构建 + 体检，2 时代 26 页面
 python -m unittest discover -s tools/tests -t tools   # 28 个用例
 python tools/verify/run_all.py               # 构建 + 单测 + 路由 + 静态检查
