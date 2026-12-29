@@ -1,15 +1,15 @@
 # 交接：gaslight-1891「煤气灯下的侦探」时代包
 
-> 写于 2026-11-04。下一次开新对话做这个时代时，先读本文件 + `eras/gaslight-1891/AGENTS.md` + `docs/ERA-CONTRACT.md`，不用从头翻历史。
+> 写于 2026-11-04，2026-12-30 更新发布状态。下一次开新对话做这个时代时，先读本文件 + `eras/gaslight-1891/AGENTS.md` + `docs/ERA-CONTRACT.md`，不用从头翻历史。
 
 ## 一句话状态
 
 站点已重构为「时间门 + 时代包」：`/` 是时间门，每个时代是 `eras/<slug>/` 下的自包含包。
-苏联包 `soviet-1923` 已上线；第二个时代包 `gaslight-1891` 的 **S0–S6 已做完、停在 S7（未发布）**，本地仓库领先 `origin/main`，**还没 push**。
+苏联包 `soviet-1923` 与第二个时代包 `gaslight-1891` 均已上线：`gaslight-1891` 的 **S0–S7 已完成，2026-12-30 改为 `published` 并推送**，时间门与 sitemap 均已收录它。
 
 ## 从哪儿继续（按优先级）
 
-1. **S7 发布决定**：确认视觉后，把 `eras/gaslight-1891/era.json` 的 `"status": "draft"` 改成 `"published"`，跑 `python tools/build_all.py`，时间门就会列出这个时代、sitemap 收录、`/eras/gaslight-1891/` 可直达。发布靠 `git push` 触发 Cloudflare Pages 自动重建。
+1. **S7 发布决定（2026-12-30 已完成）**：`eras/gaslight-1891/era.json` 已为 `"published"`，构建、验收通过后已 `git push`，Cloudflare Pages 已重新部署；时间门列出两个时代、sitemap 收录 `/eras/gaslight-1891/`。
 2. **窄屏 390 复检（做了一半）**：已抽查 `board`、`r1`、`r2` 在 390×844 下无横向溢出、单列版式正常；`r3`（周报三栏）、`r4`（杂志连载）还没拍，用
    `node tools/verify/shot-cdp.mjs eras/gaslight-1891/index.html _shots 390 844 r3=#/case/3 r4=#/case/4`
    补齐，逐张看。
@@ -42,7 +42,7 @@
 | `eras/gaslight-1891/index.html` | 板面 + 四篇文章（内容都在这里） |
 | `eras/gaslight-1891/era.css` | 全部样式（约 1370 行，按「轮」追加，末尾是四份报纸的阅读版式） |
 | `eras/gaslight-1891/era.js` | 状态机、hash 路由、FLIP 聚焦、拼贴拆块、红线、撕口残片、茶渍/卷角 |
-| `eras/gaslight-1891/era.json` | `status: draft`（发布开关） |
+| `eras/gaslight-1891/era.json` | `status: published`（发布开关，2026-12-30 上线） |
 | `eras/gaslight-1891/src/notes/01–04` | 考据／设计系统／素材授权／技术配方 |
 | `eras/gaslight-1891/src/work/` | 立项、来源审计、页面概念、素材清单、验收记录 |
 | `tools/build_all.py` | 全站构建 + 体检（时代包 → 时间门 → sitemap → redirects） |
@@ -74,14 +74,14 @@ node tools/verify/shot-cdp.mjs eras/gaslight-1891/index.html _shots 1440 900 r1=
 
 ## 交接时仓库状态
 
-- 分支 `main`，本地领先 `origin/main`（含本时代全部工作），**未 push**。
+- 分支 `main`，与 `origin/main` 同步；S7 的发布提交已推送。
 - 本文件所在的提交之后，工作区应为干净。
-- 线上站点仍是重构前的苏联时代版本，未被影响。
+- 线上时间门已列出 `soviet-1923` 与 `gaslight-1891`，由 Cloudflare Pages 自动部署。
 
 ## 新对话开场提示词（可直接粘贴）
 
 > 继续做 look4end 的第二个时代包 `eras/gaslight-1891`。先读
 > `docs/HANDOFF-gaslight-1891.md`、`eras/gaslight-1891/AGENTS.md`、`docs/ERA-CONTRACT.md`，
 > 再 `git status` + `python tools/build_all.py` 确认干净可构建。
-> 这次先做窄屏 390 复检（4 个阅读态 + 板面截图逐张看），然后决定是否把 `era.json` 改成 published 并 push 上线。
+> 该时代已于 2026-12-30 发布上线；下一步补做窄屏 390 复检（r3/r4）与可选视觉打磨。
 > 视觉方向不变：Sherlock Holmes / The Strand / Paget 铜版画 / 真实维多利亚报纸 / 红线证据板。
